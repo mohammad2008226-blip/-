@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قلب كبير</title>
+<style>
+:root {
+  --bg: #fff1f3;
+  --heart: #e11d48;
+  --heart-glow: rgba(225, 29, 72, 0.35);
+  --text: #7f1d33;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a0a10;
+    --heart: #ff4d6d;
+    --heart-glow: rgba(255, 77, 109, 0.4);
+    --text: #ffc2cf;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a0a10;
+  --heart: #ff4d6d;
+  --heart-glow: rgba(255, 77, 109, 0.4);
+  --text: #ffc2cf;
+}
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button.heart {
+  all: unset;
+  cursor: pointer;
+  width: min(80vw, 70vh);
+  aspect-ratio: 1;
+  display: block;
+}
+.heart svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--heart);
+  filter: drop-shadow(0 0 28px var(--heart-glow));
+  transition: transform 0.15s ease-out;
+}
+.heart:active svg { transform: scale(0.94); }
+.heart:focus-visible { outline: 3px solid var(--heart); outline-offset: 8px; border-radius: 24px; }
+.beat svg { animation: beat 0.7s ease-out; }
+@keyframes beat {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.18); }
+  60% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+p { margin: 0; font-size: 1.1rem; }
+.love {
+  position: fixed; inset: 0; z-index: 10;
+  box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+  padding: env(safe-area-inset-top, 0px) 1.5rem env(safe-area-inset-bottom, 0px);
+  background: radial-gradient(circle at 50% 40%, var(--heart-glow), var(--bg) 70%);
+  background-color: var(--bg);
+  text-align: center; overflow: hidden;
+  opacity: 0; visibility: hidden;
+  transition: opacity 1s ease, visibility 0s linear 1s;
+}
+.love.show { opacity: 1; visibility: visible; transition: opacity 3s ease, visibility 0s; }
+.love .big {
+  width: min(55vw, 40vh); height: auto; fill: var(--heart);
+  filter: drop-shadow(0 0 32px var(--heart-glow));
+  transform: scale(0.6); transition: transform 4s ease;
+}
+.love.show .big { transform: scale(1); animation: slow 3.4s ease-in-out 4s infinite; }
+.love h1 {
+  margin: 0; font-size: clamp(2rem, 9vw, 3.2rem); line-height: 1.5; font-weight: 700;
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 2.5s ease 2s, transform 2.5s ease 2s;
+}
+.love.show h1 { opacity: 1; transform: none; }
+.love .close-hint { font-size: 0.9rem; opacity: 0; transition: opacity 2s ease 6s; }
+.love.show .close-hint { opacity: 0.7; }
+.float { position: absolute; bottom: -50px; color: var(--heart); opacity: 0; pointer-events: none; animation: rise linear infinite; }
+@keyframes rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.5; }
+  100% { transform: translateY(-115vh) scale(1.1); opacity: 0; }
+}
+@keyframes slow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .float, .love.show .big { animation: none; } .love, .love.show, .love .big, .love h1 { transition-duration: 0.01s; transition-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .beat svg { animation: none; } }
+</style>
+</head>
+<body>
+<button class="heart" id="h" aria-label="قلب">
+  <svg viewBox="0 0 32 29.6" aria-hidden="true">
+    <path d="M23.6 0c-3.4 0-5.7 1.9-7.6 4.1C14.1 1.9 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.3 11 14.9 16 21.2 5-6.3 16-11.9 16-21.2C32 3.8 28.2 0 23.6 0z"/>
+  </svg>
+</button>
+<p>اضغط تلات مرات على القلب</p>
+<div class="love" id="love" role="dialog" aria-label="رسالة">
+  <div id="floaters" aria-hidden="true"></div>
+  <svg class="big" viewBox="0 0 32 29.6" aria-hidden="true">
+    <path d="M23.6 0c-3.4 0-5.7 1.9-7.6 4.1C14.1 1.9 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.3 11 14.9 16 21.2 5-6.3 16-11.9 16-21.2C32 3.8 28.2 0 23.6 0z"/>
+  </svg>
+  <h1>بحبك يا نور كتييير ♥️</h1>
+  <p class="close-hint">اضغطي عالشاشة للرجوع</p>
+</div>
+<script>
+const h = document.getElementById("h");
+const love = document.getElementById("love");
+const box = document.getElementById("floaters");
+for (let i = 0; i < 14; i++) {
+  const s = document.createElement("span");
+  s.className = "float";
+  s.textContent = "♥";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.fontSize = 16 + Math.random() * 28 + "px";
+  s.style.animationDuration = 9 + Math.random() * 8 + "s";
+  s.style.animationDelay = Math.random() * 10 + "s";
+  box.appendChild(s);
+}
+let taps = 0, timer;
+h.addEventListener("click", () => {
+  h.classList.remove("beat");
+  void h.offsetWidth;
+  h.classList.add("beat");
+  if (navigator.vibrate) navigator.vibrate(40);
+  taps++;
+  clearTimeout(timer);
+  timer = setTimeout(() => { taps = 0; }, 1200);
+  if (taps >= 3) { taps = 0; love.classList.add("show"); }
+});
+love.addEventListener("click", () => love.classList.remove("show"));
+</script>
+</body>
+</html>
